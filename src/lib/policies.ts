@@ -1,0 +1,20 @@
+import { brand } from "@/lib/brand";
+
+/** Exact client wording. Shown on listing and booking pages. */
+export const marketplaceNotice = `${brand.name} connects people and is not a party to tenancy agreements.`;
+
+/** The three cancellation policies a shortlet host chooses from. */
+export const cancellationPolicies = [
+  { id: "flexible", t: "Flexible", s: "Refund terms pending confirmation." },
+  { id: "moderate", t: "Moderate", s: "Refund terms pending confirmation." },
+  { id: "strict", t: "Strict", s: "Refund terms pending confirmation." },
+] as const;
+export type CancellationPolicy = (typeof cancellationPolicies)[number];
+export const policyById = (id: CancellationPolicy["id"]) =>
+  cancellationPolicies.find((p) => p.id === id) ?? cancellationPolicies[1];
+
+/** Damage and deposit rules shown before a guest pays. */
+export const damageRules: [string, string][] = [
+  ["Caution deposit", "Amount and release terms pending confirmation."],
+  ["Damage claims", "Reporting and dispute rules pending confirmation."],
+];
